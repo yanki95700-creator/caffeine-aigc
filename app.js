@@ -43,8 +43,9 @@ $$('.bar').forEach((b, i) => {
 });
 
 /* ---------- 题材章节 ---------- */
+const processButton = f => `<button class="show-process" type="button" data-process="${f.id}" aria-label="查看制作过程 · ${esc(f.title)}" aria-haspopup="dialog"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><rect x="2" y="9" width="6" height="6" rx="1"/><rect x="16" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 12h2c4 0 1-6 6-6M10 12c4 0 1 6 6 6"/></svg>查看制作过程</button>`;
 const tile = (id, cls = '') => { const f = F[id], r = f.crop ? f.crop[0] / f.crop[1] : f.ratio;
-  return `<a class="tile ${cls}" href="#f${id}" data-id="${id}" style="--r:${r.toFixed(3)}"><span class="fr"><img alt="《${esc(f.title)}》画面" decoding="async" draggable="false"></span><span class="dna" title=""></span><span class="cap"><b>${esc(f.title)}</b><time>${clock(f.dur)}</time></span></a>`; };
+  return `<div class="work-card ${cls}" style="--r:${r.toFixed(3)}"><a class="tile" href="#f${id}" data-id="${id}"><span class="fr"><img alt="《${esc(f.title)}》画面" decoding="async" draggable="false"></span><span class="dna" title=""></span><span class="cap"><b>${esc(f.title)}</b><time>${clock(f.dur)}</time></span></a>${processButton(f)}</div>`; };
 function row(s) {
   let m;
   if ((m = s.match(/^(\d+)>(\d+)$/))) return `<div class="row pin">${tile(m[1], 'l')}${tile(m[2])}</div>`;
@@ -149,6 +150,9 @@ function fill(f) {
   bindArt($('#amb'), 'stills', f.id, u => cur === f && $('#amb').style.setProperty('--amb', `url("${u}")`));
   $('#pl-t').textContent = f.title; $('#pl-by').textContent = f.ep === '单集' ? c.name : c.name + '，' + f.ep;
   $('#info').innerHTML = `<p>${esc(f.plot)}</p><p class="sub">${esc(f.point)}${f.tip ? `<br>${esc(f.tip)}。` : ''}</p>${f.by ? `<p class="sub by">${esc(f.by)}</p>` : ''}`;
+  $('#info').insertAdjacentHTML('beforeend', processButton(f));
+  $('.pl-top .show-process')?.remove();
+  $('#pl-x').insertAdjacentHTML('beforebegin', processButton(f));
   $('#c-dur').textContent = clock(f.dur); mark(0);
 }
 function mark(t) {
@@ -225,7 +229,15 @@ function shut(viaBack) {
   if (!viaBack) { try { pushed ? history.back() : history.replaceState(null, '', here()); } catch (e) {} } pushed = false;
   if (came) came.focus({ preventScroll: true });
 }
-addEventListener('popstate', () => { const m = location.hash.match(/^#f(\d+)$/); if (!m) shut(true); else if (!pl.open) open(m[1]); });
+const board = window.makeBoard(F, id => art('scrub', id), clock, () => {
+  hideTip(); stopLive();
+  const playing = vid && !vid.paused ? vid : null;
+  playing?.pause();
+  return () => { if (playing && playing === vid) playing.play().catch(() => {}); };
+});
+addEventListener('popstate', e => {
+  if (board.navigate(e.state)) return;
+  const m = location.hash.match(/^#f(\d+)$/); if (!m) shut(true); else if (!pl.open) open(m[1]); });
 pl.addEventListener('cancel', e => { e.preventDefault(); shut(); });
 $('#pl-x').onclick = () => shut();
 

@@ -80,13 +80,13 @@ img{display:block}
 .side p{margin-top:12px;color:var(--mut);max-width:15em;text-wrap:balance}
 .rows{display:grid;gap:clamp(26px,2.6vw,40px)}
 .row{display:flex;gap:var(--gap)}
-.row>.tile{flex:var(--r) 1 0}
+.row>.work-card{flex:var(--r) 1 0}
 .row.pin{align-items:flex-end}.row.pin.up{align-items:flex-start}
-.row.pin>.tile{flex:38 1 0}.row.pin>.tile.l{flex-grow:62}
+.row.pin>.work-card{flex:38 1 0}.row.pin>.work-card.l{flex-grow:62}
 .duo{display:grid;gap:var(--gap)}
 .duo.tall{grid-template-columns:.735fr 1fr}
 .duo.wide{grid-template-columns:2.62fr 1fr}
-.duo>.tile{height:100%}.duo>.tile .fr{flex:1;aspect-ratio:auto;min-height:0}
+.duo>.work-card{display:flex;flex-direction:column}.duo>.work-card .tile{flex:1}.duo>.work-card .fr{flex:1;aspect-ratio:auto;min-height:0}
 .duo>.col{display:grid;gap:clamp(18px,1.8vw,28px);align-content:space-between}
 .bleed{margin-top:clamp(26px,2.6vw,40px)}
 .bleed .cap{padding-left:var(--pad);padding-right:var(--pad)}
@@ -246,8 +246,8 @@ img{display:block}
   .side{display:block}.side p{margin-top:8px}
   .rows{gap:30px}
   .row,.row.pin,.duo.tall,.duo.wide{display:grid;grid-template-columns:minmax(0,1fr);gap:30px}
-  .duo>.tile .fr{aspect-ratio:var(--r)}
-  .duo.tall>.tile .fr{aspect-ratio:4/5}
+  .duo>.work-card .fr{aspect-ratio:var(--r)}
+  .duo.tall>.work-card .fr{aspect-ratio:4/5}
   .duo>.col{gap:30px}
   .cap b{font-size:19px}
   .list-top{grid-template-columns:1fr}
@@ -309,3 +309,43 @@ img{display:block}
   .clock{font-size:14px}
 }
 @media(max-width:480px) and (orientation:landscape){#c-back,#c-fwd{display:none}}
+
+/* 制作过程 */
+.work-card{min-width:0}
+.show-process{display:flex;align-items:center;justify-content:center;gap:8px;color:var(--ink);font-size:14px;line-height:1;min-height:40px;padding:0 14px;margin-top:10px;border:1px solid color-mix(in srgb,currentColor 24%,transparent);border-radius:6px;width:fit-content;white-space:nowrap}
+.show-process .ic{width:17px;height:17px}
+.show-process:hover,.show-process:focus-visible{background:var(--ink);color:var(--bg)}
+.bleed .show-process{margin-left:var(--pad)}
+.pl-info .show-process{align-self:start;margin-top:0}
+.pl-top .show-process{display:none}
+@media(max-width:720px){.show-process{min-height:44px}.duo>.work-card{display:block}.duo>.work-card .fr{flex:auto}.pl-info .show-process{grid-row:1}}
+@media(max-height:640px) and (min-width:721px),(orientation:landscape) and (max-height:520px){
+  .pl-top .show-process{display:flex;margin:0 0 0 auto;min-height:36px}
+}
+#process{color-scheme:dark;--ink:#f1f1ef;background:#0e0f10;color:var(--ink);padding:0;margin:auto;border:1px solid #37383b;border-radius:14px;max-width:none;max-height:none;width:min(96vw,1520px);height:min(94vh,990px);height:min(94dvh,990px);overflow:hidden}
+#process[open]{display:flex;flex-direction:column}
+#process::backdrop{background:#030405df}
+.process-top{display:flex;align-items:center;padding:12px 16px 12px 22px;gap:16px;background:#191a1c;border-bottom:1px solid #303134}
+.process-top h2{font:600 19px/1.35 var(--text)}
+.process-top p{font-size:13px;color:#b2b5bb}
+.process-top button{display:grid;place-items:center;width:42px;height:42px;font:22px/1 var(--text);border-radius:7px}
+.process-top button:hover:enabled{background:#343638}
+.process-top button:disabled{opacity:.35;cursor:default}
+.zoom{margin-left:auto;display:flex;border-radius:8px;background:#25272a}
+#zoom-fit{font:500 13px/1 var(--text);width:48px}
+#process-x .ic{width:23px;height:23px}
+.process-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;display:flex;outline-offset:-3px}
+.process-scroll canvas:not([hidden]){display:block;flex:none;margin:auto;max-width:none;height:auto;align-self:flex-start}
+.process-scroll p{margin:auto;color:#d0d1d3}
+.process-scroll p:empty{display:none}
+.process-scroll p button{text-decoration:underline;margin-left:12px}
+@media(max-width:760px),(max-height:540px){
+  #process{width:100%;height:100%;border:0;border-radius:0;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+  .process-top{gap:4px;padding:7px 6px 7px 12px;flex-wrap:wrap}
+  .process-top h2{font-size:16px}
+  .process-top p{font-size:11px}
+  .process-top button{width:38px;height:42px}
+  #zoom-fit{width:42px;font-size:12px}
+}
+@media(max-width:359px){.process-top>div:first-child{width:100%}.process-top p{display:inline}.zoom{margin:0 auto 0 0}}
+.process-scroll canvas{transition:none!important}

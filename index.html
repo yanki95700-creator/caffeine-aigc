@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#131615">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <script>try{var l=localStorage.getItem('kfy:lights');if(l)document.documentElement.dataset.lights=l}catch(e){}</script>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=nodes1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -100,6 +100,22 @@
 
 <div class="tip" id="tip" aria-hidden="true"><span class="tip-pic"></span><time></time></div>
 <script src="films.js"></script>
-<script src="app.js"></script>
+<dialog id="process" aria-labelledby="process-title">
+  <div class="process-top">
+    <div><h2 id="process-title"></h2><p>制作过程示意 · 根据成片画面整理</p></div>
+    <div class="zoom">
+      <button type="button" aria-label="缩小" id="zoom-out">−</button>
+      <button type="button" aria-label="还原大小" id="zoom-fit">100%</button>
+      <button type="button" aria-label="放大" id="zoom-in">+</button>
+    </div>
+    <button type="button" id="process-x" aria-label="关闭制作过程" autofocus><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="process-scroll" tabindex="0" aria-label="制作过程图">
+    <canvas role="img" hidden></canvas>
+    <p role="status"></p>
+  </div>
+</dialog>
+<script src="process.js?v=nodes1"></script>
+<script src="app.js?v=nodes1"></script>
 </body>
 </html>
