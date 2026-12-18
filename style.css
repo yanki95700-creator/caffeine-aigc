@@ -8,7 +8,7 @@
 :root{
   color-scheme:dark;
   --w:#dfe2da; --bg:#131615; --up:#1d2120; --ink:#edf0ea; --mut:#9aa29c; --line:#2c312e;
-  --pad:clamp(16px,2.4vw,40px); --nav:64px; --gap:clamp(10px,1.1vw,16px);
+  --pad:clamp(16px,2.4vw,40px); --nav:84px; --gap:clamp(10px,1.1vw,16px);
   --disp:"Shuhei","ShuheiFill","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei",sans-serif;
   --text:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;
   --out:cubic-bezier(.16,1,.3,1); --io:cubic-bezier(.7,0,.2,1);
@@ -32,14 +32,17 @@ img{display:block}
 .skip{position:fixed;left:12px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px}
 .skip:focus{top:12px}
 
-/* 导航：开头只有杯子，翻过首屏后名字和题材才出来 */
+/* 导航：开头只有动态字标，翻过首屏后名字和题材才出来 */
 .nav{position:fixed;inset:0 0 auto;z-index:5;height:var(--nav);padding:0 var(--pad);display:flex;align-items:center;gap:28px;transition:background .3s}
-.nav .brand{display:flex;align-items:center;gap:12px}
-.nav .brand b{font-family:var(--disp);font-size:17px;white-space:nowrap}
-.nav .brand b,.nav .cats{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.nav .brand{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:136px;height:var(--nav);flex:none}
+.nav .brand>*{grid-area:1/1;width:100%;height:auto;pointer-events:none}
+.nav .brand video{opacity:0}
+.nav .brand.playing video{opacity:1}
+.nav .brand.playing img{visibility:hidden}
+.nav .cats{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .nav.solid,.nav.past{background:var(--bg)}
 .sky{position:absolute;top:0;left:0;width:1px;height:10px}
-.nav.past .brand b,.nav.past .cats{opacity:1;visibility:visible}
+.nav.past .cats{opacity:1;visibility:visible}
 .cats{flex:1;display:flex;justify-content:center;gap:clamp(14px,1.7vw,28px)}
 .cats a{position:relative;font-size:15px;color:var(--mut);white-space:nowrap;padding:8px 0;transition:color .2s}
 .cats a::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:4px;background:var(--c);transform:scaleX(0);transform-origin:0 50%;transition:transform .4s var(--out)}
@@ -218,11 +221,10 @@ img{display:block}
   .pl-info{grid-template-columns:1fr 1fr}
 }
 @media(max-width:720px){
-  :root{--nav:56px}
+  :root{--nav:70px}
   html{scroll-padding-top:calc(var(--nav) + 48px)}
   .nav{gap:0 14px;flex-wrap:wrap;align-content:flex-start;height:auto;min-height:var(--nav)}
-  .nav .brand{height:var(--nav)}
-  .nav .mug{width:33px;height:24px}
+  .nav .brand{width:112px}
   .tools{gap:16px}
   .nav .cats{order:3;flex:1 0 100%;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;gap:18px;display:none;mask:none}
   .nav.past .cats{display:flex}
@@ -269,7 +271,7 @@ img{display:block}
   .pl-info{grid-template-columns:1fr;gap:12px;padding-top:14px;align-content:start}
   .hint{font-size:13px}
 }
-@media(max-width:360px){.nav .brand{gap:8px}.nav .brand b{font-size:14px}.tools{gap:10px}}
+@media(max-width:360px){.nav .brand{width:104px}.tools{gap:10px}}
 @media(max-height:640px) and (min-width:721px){.hero h1{font-size:calc(72cqi/8.43)}.bars{min-height:240px}.pl-info{display:none}}
 /* 别的电脑上浏览器可能旧一些，不认识容器单位时换个算法 */
 @supports not (width:1cqw){.pl-stage{container-type:normal}.pl-screen{width:min(100%,calc((100vh - 280px)*var(--r)))}}

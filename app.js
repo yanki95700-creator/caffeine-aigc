@@ -76,9 +76,45 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 }), { rootMargin: '-30% 0px -65%' });
 $$('.chapwrap').forEach(s => spy.observe(s));
 
+/* 透明视频。浏览器无法还原 Alpha、限制自动播放或暂停视频时，使用同源循环动图。 */
+const brand = $('.brand');
+function brandLoop(light) {
+  const path = 'assets/brand/blink-' + (light ? 'light' : 'dark');
+  const fallback = brand.querySelector('img');
+  if (fallback.getAttribute('src') !== path + '.webp') fallback.src = path + '.webp';
+  brand.classList.remove('playing');
+  brand.querySelector('video')?.remove();
+  const loop = document.createElement('video');
+  if (!loop.canPlayType('video/webm; codecs="vp9"')) return;
+  loop.muted = loop.defaultMuted = loop.loop = loop.autoplay = loop.playsInline = true;
+  loop.disablePictureInPicture = true;
+  loop.setAttribute('aria-hidden', 'true');
+  const useImage = () => {
+    if (brand.contains(loop)) brand.classList.remove('playing');
+  };
+  loop.onpause = loop.onwaiting = loop.onerror = useImage;
+  loop.onplaying = () => {
+    if (!brand.contains(loop)) return;
+    try {
+      const sample = document.createElement('canvas');
+      sample.width = sample.height = 1;
+      const ctx = sample.getContext('2d');
+      ctx.drawImage(loop,0,0,1,1,0,0,1,1);
+      if (ctx.getImageData(0,0,1,1).data[3] < 10) {
+        brand.classList.add('playing');
+        return;
+      }
+    } catch {}
+    loop.pause();
+    loop.remove();
+  };
+  brand.append(loop);
+  loop.src = path + '.webm';
+  loop.play().catch(useImage);
+}
 const lamp = $('#lights');
 function lights(on, save) {
-  const go = () => { document.documentElement.dataset.lights = on ? 'on' : 'off'; lamp.querySelector('span').textContent = on ? '关灯' : '开灯'; setIco(lamp, on ? 'off' : 'on'); lamp.setAttribute('aria-pressed', on); $('meta[name=theme-color]').content = on ? '#e6e9e4' : '#131615'; };
+  const go = () => { document.documentElement.dataset.lights = on ? 'on' : 'off'; brandLoop(on); lamp.querySelector('span').textContent = on ? '关灯' : '开灯'; setIco(lamp, on ? 'off' : 'on'); lamp.setAttribute('aria-pressed', on); $('meta[name=theme-color]').content = on ? '#e6e9e4' : '#131615'; };
   if (save) { try { localStorage.setItem('kfy:lights', on ? 'on' : 'off'); } catch (e) {} }
   save && canMorph() ? morph(go) : go();
 }
