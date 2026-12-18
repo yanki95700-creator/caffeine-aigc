@@ -334,8 +334,8 @@ img{display:block}
 .zoom{margin-left:auto;display:flex;border-radius:8px;background:#25272a}
 #zoom-fit{font:500 13px/1 var(--text);width:48px}
 #process-x .ic{width:23px;height:23px}
-.process-scroll{overflow:auto;flex:1;min-height:0;overscroll-behavior:contain;display:flex;outline-offset:-3px}
-.process-scroll canvas:not([hidden]){display:block;flex:none;margin:auto;max-width:none;height:auto;align-self:flex-start}
+.process-scroll{background:#0d0d0e;overflow:auto;scrollbar-width:none;touch-action:none;user-select:none;-webkit-user-select:none;flex:1;min-height:0;overscroll-behavior:contain;display:flex;outline-offset:-3px}
+.process-scroll img:not([hidden]){display:block;cursor:zoom-in;flex:none;margin:auto;max-width:none;height:auto;align-self:flex-start}
 .process-scroll p{margin:auto;color:#d0d1d3}
 .process-scroll p:empty{display:none}
 .process-scroll p button{text-decoration:underline;margin-left:12px}
@@ -348,4 +348,11 @@ img{display:block}
   #zoom-fit{width:42px;font-size:12px}
 }
 @media(max-width:359px){.process-top>div:first-child{width:100%}.process-top p{display:inline}.zoom{margin:0 auto 0 0}}
-.process-scroll canvas{transition:none!important}
+.process-scroll img{transition:none!important}
+
+.process-scroll img[hidden]{display:none}
+.process-scroll::-webkit-scrollbar{display:none}
+.process-scroll.magnified img:not([hidden]){cursor:grab}
+.process-scroll.magnified:active img:not([hidden]){cursor:grabbing}
+.process-tip{text-align:center;font-size:12px;color:#b8bbbe;padding:6px 0 9px;line-height:1.4;background:#0d0d0e}
+@media(orientation:landscape) and (max-height:540px){.process-tip{display:none}}

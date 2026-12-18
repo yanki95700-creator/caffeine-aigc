@@ -229,7 +229,7 @@ function shut(viaBack) {
   if (!viaBack) { try { pushed ? history.back() : history.replaceState(null, '', here()); } catch (e) {} } pushed = false;
   if (came) came.focus({ preventScroll: true });
 }
-const board = window.makeBoard(F, id => art('scrub', id), clock, () => {
+const board = window.makeBoard(F, () => {
   hideTip(); stopLive();
   const playing = vid && !vid.paused ? vid : null;
   playing?.pause();
