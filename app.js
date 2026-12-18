@@ -79,9 +79,12 @@ $$('.chapwrap').forEach(s => spy.observe(s));
 /* 透明视频。浏览器无法还原 Alpha、限制自动播放或暂停视频时，使用同源循环动图。 */
 const brand = $('.brand');
 function brandLoop(light) {
-  const path = 'assets/brand/blink-' + (light ? 'light' : 'dark');
+  const path = 'assets/brand/intro-' + (light ? 'light' : 'dark');
   const fallback = brand.querySelector('img');
   if (fallback.getAttribute('src') !== path + '.webp') fallback.src = path + '.webp';
+  // 网络较慢时，视频从动图已经播放到的位置接上，避免开头连续打字两次。
+  let started = fallback.complete ? performance.now() : null;
+  fallback.onload = () => { started = performance.now(); };
   brand.classList.remove('playing');
   brand.querySelector('video')?.remove();
   const loop = document.createElement('video');
@@ -93,6 +96,7 @@ function brandLoop(light) {
     if (brand.contains(loop)) brand.classList.remove('playing');
   };
   loop.onpause = loop.onwaiting = loop.onerror = useImage;
+  let firstPlay = true;
   loop.onplaying = () => {
     if (!brand.contains(loop)) return;
     try {
@@ -101,6 +105,14 @@ function brandLoop(light) {
       const ctx = sample.getContext('2d');
       ctx.drawImage(loop,0,0,1,1,0,0,1,1);
       if (ctx.getImageData(0,0,1,1).data[3] < 10) {
+        if (firstPlay && started !== null && loop.duration > 0) {
+          firstPlay = false;
+          const elapsed = ((performance.now() - started) / 1000) % loop.duration;
+          if (Math.abs(elapsed - loop.currentTime) > 0.12) {
+            loop.currentTime = elapsed;
+            return;
+          }
+        }
         brand.classList.add('playing');
         return;
       }

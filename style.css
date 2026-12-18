@@ -35,7 +35,8 @@ img{display:block}
 /* 导航：开头只有动态字标，翻过首屏后名字和题材才出来 */
 .nav{position:fixed;inset:0 0 auto;z-index:5;height:var(--nav);padding:0 var(--pad);display:flex;align-items:center;gap:28px;transition:background .3s}
 .nav .brand{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:136px;height:var(--nav);flex:none}
-.nav .brand>*{grid-area:1/1;width:100%;height:auto;pointer-events:none}
+/* 片头的光标会移到字标右侧，保留两侧透明区，定格尺寸不变。 */
+.nav .brand>*{grid-area:1/1;justify-self:center;width:calc(100% * 1104 / 880);max-width:none;height:auto;pointer-events:none}
 .nav .brand video{opacity:0}
 .nav .brand.playing video{opacity:1}
 .nav .brand.playing img{visibility:hidden}
