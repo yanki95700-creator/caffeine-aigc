@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lights="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>咖啡因AIGC工作室｜案例库</title>
+<meta name="description" content="咖啡因AIGC工作室案例库：AI 短片和短剧案例，按题材分成七类，点开就能看。">
+<meta property="og:title" content="咖啡因AIGC工作室案例库">
+<meta property="og:description" content="AI 短片和短剧案例，按题材分成七类，点开就能看。">
+<meta name="theme-color" content="#131615">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<script>try{var l=localStorage.getItem('kfy:lights');if(l)document.documentElement.dataset.lights=l}catch(e){}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><clipPath id="cup"><path d="M0 0H28V21a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7Z"/></clipPath></defs>
+<!-- 标志：一只装着电视彩条的杯子 -->
+<symbol id="mug" viewBox="0 0 38 28"><path d="M28 6.5h2.2a5.3 5.3 0 0 1 0 12.6H28" fill="none" stroke="currentColor" stroke-width="3.2"/><g clip-path="url(#cup)"><path fill="var(--w)" d="M0 0h4v28H0z"/><path fill="#E6C32F" d="M4 0h4v28H4z"/><path fill="#38B5BD" d="M8 0h4v28H8z"/><path fill="#3D9E60" d="M12 0h4v28h-4z"/><path fill="#CA5098" d="M16 0h4v28h-4z"/><path fill="#D13C31" d="M20 0h4v28h-4z"/><path fill="#3056D3" d="M24 0h4v28h-4z"/></g></symbol>
+<!-- 图标：Lucide，ISC 许可 -->
+<symbol id="i-play" viewBox="0 0 24 24"><polygon points="6 3 20 12 6 21 6 3"/></symbol>
+<symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="4" width="4" height="16" rx="1"/><rect x="6" y="4" width="4" height="16" rx="1"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></symbol>
+<symbol id="i-mute" viewBox="0 0 24 24"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><line x1="22" x2="16" y1="9" y2="15"/><line x1="16" x2="22" y1="9" y2="15"/></symbol>
+<symbol id="i-pip" viewBox="0 0 24 24"><path d="M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4"/><rect width="10" height="7" x="12" y="13" rx="2"/></symbol>
+<symbol id="i-max" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3"/><path d="M21 8V5a2 2 0 0 0-2-2h-3"/><path d="M3 16v3a2 2 0 0 0 2 2h3"/><path d="M16 21h3a2 2 0 0 0 2-2v-3"/></symbol>
+<symbol id="i-min" viewBox="0 0 24 24"><path d="M8 3v3a2 2 0 0 1-2 2H3"/><path d="M21 8h-3a2 2 0 0 1-2-2V3"/><path d="M3 16h3a2 2 0 0 1 2 2v3"/><path d="M16 21v-3a2 2 0 0 1 2-2h3"/></symbol>
+<symbol id="i-prev" viewBox="0 0 24 24"><polygon points="19 20 9 12 19 4 19 20"/><line x1="5" x2="5" y1="19" y2="5"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><polygon points="5 4 15 12 5 20 5 4"/><line x1="19" x2="19" y1="5" y2="19"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-on" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+<symbol id="i-off" viewBox="0 0 24 24"><path d="M16.8 11.2c.8-.9 1.2-2 1.2-3.2a6 6 0 0 0-9.3-5"/><path d="m2 2 20 20"/><path d="M6.3 6.3a4.67 4.67 0 0 0 1.2 5.2c.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+<symbol id="i-shuffle" viewBox="0 0 24 24"><path d="m18 14 4 4-4 4"/><path d="m18 2 4 4-4 4"/><path d="M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22"/><path d="M2 6h1.972a4 4 0 0 1 3.6 2.2"/><path d="M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></symbol>
+<symbol id="i-fwd" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></symbol>
+</svg>
+<a class="skip" href="#works">跳到案例</a>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="咖啡因AIGC工作室，回到开头"><svg class="mug" aria-hidden="true"><use href="#mug"/></svg><b>咖啡因AIGC工作室</b></a>
+  <nav class="cats" id="cats" aria-label="题材"></nav>
+  <div class="tools"><a href="#list">案例库</a><button type="button" id="lights" aria-pressed="false"><svg class="ic" aria-hidden="true"><use href="#i-on"/></svg><span>开灯</span></button></div>
+</header>
+
+<main id="top">
+  <i class="sky" id="sky" aria-hidden="true"></i>
+  <section class="hero" id="hero">
+    <h1><span class="w1">咖啡因</span><span class="w2">AIGC工作室</span></h1>
+    <div class="lead">
+      <div class="say"><strong>案例库</strong><p data-ph>收录 22 个 AI 短片和短剧案例，按题材分成七类，点开就能看。</p></div>
+      <button type="button" class="btn" id="shuffle"><svg class="ic" aria-hidden="true"><use href="#i-shuffle"/></svg>随机看一个案例</button>
+    </div>
+    <div class="bars" id="bars"></div>
+  </section>
+
+  <div id="works"></div>
+
+  <section class="list" id="list" aria-labelledby="list-h">
+    <div class="list-top">
+      <h2 id="list-h">案例库</h2>
+      <p data-ph>一条是一个案例从头到尾的颜色，越长片子越长。点在哪，就从哪开始放。</p>
+      <div class="sort" role="group" aria-label="排序"><button type="button" data-sort="cat" aria-pressed="true">按题材</button><button type="button" data-sort="dur" aria-pressed="false">按时长</button></div>
+    </div>
+    <ol id="lines"></ol>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="end" href="#top"><svg class="mug" aria-hidden="true"><use href="#mug"/></svg><b>咖啡因AIGC工作室案例库</b></a>
+  <p>作品版权归各自作者所有。</p>
+</footer>
+
+<dialog class="pl" id="pl" aria-labelledby="pl-t">
+  <div class="pl-amb" id="amb" aria-hidden="true"></div>
+  <div class="pl-top">
+    <div><h2 id="pl-t"></h2><p id="pl-by"></p></div>
+    <button type="button" class="ib" id="pl-x" aria-label="关闭，回到案例"><svg class="ic"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="pl-box" id="box">
+    <div class="pl-stage" id="stage"><div class="pl-screen" id="screen"></div></div>
+    <div class="pl-dock" id="dock">
+      <div class="scrub" id="scrub" role="slider" tabindex="0" aria-label="播放进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="sc-all"></span><span class="sc-on"></span><i class="sc-head"></i></div>
+      <div class="ctl">
+        <button type="button" class="ib big own" id="c-play" aria-label="播放"><svg class="ic fill"><use href="#i-play"/></svg></button>
+        <button type="button" class="ib own" id="c-back" aria-label="退 10 秒"><svg class="ic"><use href="#i-back"/></svg></button>
+        <button type="button" class="ib own" id="c-fwd" aria-label="进 10 秒"><svg class="ic"><use href="#i-fwd"/></svg></button>
+        <span class="clock own"><b id="c-now">0:00</b> / <span id="c-dur">0:00</span></span>
+        <span class="gap"></span>
+        <button type="button" class="ib" id="c-prev" aria-label="上一个案例"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <button type="button" class="ib" id="c-next" aria-label="下一个案例"><svg class="ic"><use href="#i-next"/></svg></button>
+        <button type="button" class="ib txt own" id="c-rate" aria-label="播放速度">1x</button>
+        <span class="vol own"><button type="button" class="ib" id="c-mute" aria-label="静音"><svg class="ic"><use href="#i-vol"/></svg></button><input type="range" id="c-vol" min="0" max="1" step="0.02" value="1" aria-label="音量"></span>
+        <button type="button" class="ib own" id="c-pip" aria-label="小窗播放"><svg class="ic"><use href="#i-pip"/></svg></button>
+        <button type="button" class="ib own" id="c-full" aria-label="全屏"><svg class="ic"><use href="#i-max"/></svg></button>
+      </div>
+    </div>
+    <p class="toast" id="toast" role="status"></p>
+  </div>
+  <div class="pl-info" id="info"></div>
+</dialog>
+
+<div class="tip" id="tip" aria-hidden="true"><span class="tip-pic"></span><time></time></div>
+<script src="films.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
