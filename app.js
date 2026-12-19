@@ -77,8 +77,8 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 $$('.chapwrap').forEach(s => spy.observe(s));
 
 /* 透明视频。浏览器无法还原 Alpha、限制自动播放或暂停视频时，使用同源循环动图。 */
-const brand = $('.brand');
-function brandLoop(light) {
+const brands = $$('.brand');
+function brandLoop(brand, light) {
   const path = 'assets/brand/intro-' + (light ? 'light' : 'dark');
   const fallback = brand.querySelector('img');
   if (fallback.getAttribute('src') !== path + '.webp') fallback.src = path + '.webp';
@@ -126,7 +126,7 @@ function brandLoop(light) {
 }
 const lamp = $('#lights');
 function lights(on, save) {
-  const go = () => { document.documentElement.dataset.lights = on ? 'on' : 'off'; brandLoop(on); lamp.querySelector('span').textContent = on ? '关灯' : '开灯'; setIco(lamp, on ? 'off' : 'on'); lamp.setAttribute('aria-pressed', on); $('meta[name=theme-color]').content = on ? '#e6e9e4' : '#131615'; };
+  const go = () => { document.documentElement.dataset.lights = on ? 'on' : 'off'; brands.forEach(brand => brandLoop(brand, on)); lamp.querySelector('span').textContent = on ? '关灯' : '开灯'; setIco(lamp, on ? 'off' : 'on'); lamp.setAttribute('aria-pressed', on); $('meta[name=theme-color]').content = on ? '#e6e9e4' : '#131615'; };
   if (save) { try { localStorage.setItem('kfy:lights', on ? 'on' : 'off'); } catch (e) {} }
   save && canMorph() ? morph(go) : go();
 }

@@ -27,19 +27,18 @@ time,.clock{font-variant-numeric:tabular-nums}
 img{display:block}
 .ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ic.fill{fill:currentColor}
-.mug{width:38px;height:28px;flex:none;display:block}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .skip{position:fixed;left:12px;top:-60px;z-index:9;background:var(--ink);color:var(--bg);padding:10px 16px}
 .skip:focus{top:12px}
 
 /* 导航：开头只有动态字标，翻过首屏后名字和题材才出来 */
 .nav{position:fixed;inset:0 0 auto;z-index:5;height:var(--nav);padding:0 var(--pad);display:flex;align-items:center;gap:28px;transition:background .3s}
-.nav .brand{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:136px;height:var(--nav);flex:none}
+.brand{display:grid;grid-template-columns:minmax(0,1fr);align-items:center;width:136px;height:var(--nav);flex:none}
 /* 片头的光标会移到字标右侧，保留两侧透明区，定格尺寸不变。 */
-.nav .brand>*{grid-area:1/1;justify-self:center;width:calc(100% * 1104 / 880);max-width:none;height:auto;pointer-events:none}
-.nav .brand video{opacity:0}
-.nav .brand.playing video{opacity:1}
-.nav .brand.playing img{visibility:hidden}
+.brand>*{grid-area:1/1;justify-self:center;width:calc(100% * 1104 / 880);max-width:none;height:auto;pointer-events:none}
+.brand video{opacity:0}
+.brand.playing video{opacity:1}
+.brand.playing img{visibility:hidden}
 .nav .cats{opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
 .nav.solid,.nav.past{background:var(--bg)}
 .sky{position:absolute;top:0;left:0;width:1px;height:10px}
@@ -132,8 +131,10 @@ img{display:block}
 /* 页尾 */
 .foot{padding:clamp(96px,11vw,176px) var(--pad) 44px;display:flex;align-items:center;justify-content:space-between;gap:16px 32px;flex-wrap:wrap}
 .foot p{font-size:14px;color:var(--mut)}
-.end{display:flex;align-items:center;gap:14px;min-height:44px}
-.end b{font-family:var(--disp);font-size:20px}
+.end{display:flex;align-items:center;gap:24px;min-height:44px}
+.end b{font-family:var(--disp);font-size:20px;white-space:nowrap}
+@media(max-width:480px){.end{gap:18px}.end b{font-size:clamp(14px,4.15vw,18px)}}
+@media(max-width:340px){.end{gap:15px}.end b{font-size:13px}}
 
 /* 指到色带时的小预览 */
 .tip{position:fixed;left:0;top:0;z-index:20;pointer-events:none;opacity:0;transition:opacity .15s;background:#131615;color:#edf0ea;padding:4px 4px 3px;width:max-content}
@@ -225,7 +226,7 @@ img{display:block}
   :root{--nav:70px}
   html{scroll-padding-top:calc(var(--nav) + 48px)}
   .nav{gap:0 14px;flex-wrap:wrap;align-content:flex-start;height:auto;min-height:var(--nav)}
-  .nav .brand{width:112px}
+  .brand{width:112px}
   .tools{gap:16px}
   .nav .cats{order:3;flex:1 0 100%;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 6px;gap:18px;display:none;mask:none}
   .nav.past .cats{display:flex}
@@ -272,7 +273,7 @@ img{display:block}
   .pl-info{grid-template-columns:1fr;gap:12px;padding-top:14px;align-content:start}
   .hint{font-size:13px}
 }
-@media(max-width:360px){.nav .brand{width:104px}.tools{gap:10px}}
+@media(max-width:360px){.brand{width:104px}.tools{gap:10px}}
 @media(max-height:640px) and (min-width:721px){.hero h1{font-size:calc(72cqi/8.43)}.bars{min-height:240px}.pl-info{display:none}}
 /* 别的电脑上浏览器可能旧一些，不认识容器单位时换个算法 */
 @supports not (width:1cqw){.pl-stage{container-type:normal}.pl-screen{width:min(100%,calc((100vh - 280px)*var(--r)))}}
